@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap for Ramzan Rent a Car & Driving School.
+     Replace https://ramzandriving.com/ with your live domain before deploying. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ramzandriving.com/</loc>
+    <lastmod>2026-07-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ramzandriving.com/assets/brand/profile/pfp-stacked-navy.jpg</image:loc>
+      <image:title>Ramzan Rent a Car &amp; Driving School, Wazirabad</image:title>
+    </image:image>
+  </url>
+</urlset>

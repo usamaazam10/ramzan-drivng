@@ -1,0 +1,10 @@
+# robots.txt for Ramzan Rent a Car & Driving School
+# Replace the domain below with your live domain before deploying.
+
+User-agent: *
+Allow: /
+
+# Block nothing sensitive on this single-page site.
+Disallow:
+
+Sitemap: https://ramzandriving.com/sitemap.xml
