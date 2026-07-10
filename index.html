@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ramzan Rent a Car & Driving School – Wazirabad</title>
   <meta name="description" content="Ramzan Rent a Car & Driving School – Premium car rental with professional drivers on daily and monthly basis. Sialkot Road, Wazirabad, Punjab." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -51,11 +55,11 @@
 
     .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
     .nav-logo-box {
-      width: 36px; height: 36px; border-radius: 9px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      width: 36px; height: 36px;
       display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; color: var(--navy);
+      flex-shrink: 0;
     }
+    .nav-logo-box img { width: 100%; height: 100%; display: block; }
     .nav-name { white-space: nowrap; }
     .nav-name .n1 { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-lt); }
     .nav-name .n2 { display: block; font-size: 0.68rem; font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 0.3px; }
@@ -539,11 +543,11 @@
     .footer-top { padding: 64px 5%; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; max-width: 1400px; margin: 0 auto; }
     .fb-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .fb-icon {
-      width: 34px; height: 34px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      width: 34px; height: 34px;
       display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; color: var(--navy);
+      flex-shrink: 0;
     }
+    .fb-icon img { width: 100%; height: 100%; display: block; }
     .fb-logo { font-size: 1rem; font-weight: 800; color: var(--gold-lt); }
     .fb-desc { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.85; max-width: 240px; }
     .fb-urdu { font-family: var(--urdu); font-size: 0.85rem; color: rgba(245,166,35,0.5); direction: rtl; margin-top: 12px; line-height: 2; }
@@ -731,7 +735,7 @@
   <div class="nav-inner">
     <a class="nav-brand" href="#top">
       <div class="nav-logo-box">
-        <svg class="icon" width="20" height="20"><use href="#i-car"/></svg>
+        <img src="assets/logo-icon-badge.png" alt="Ramzan Driving logo" width="36" height="36" />
       </div>
       <div class="nav-name">
         <span class="n1">Ramzan Rent a Car</span>
@@ -929,11 +933,11 @@
 
       <div class="fleet-card reveal">
         <div class="fleet-thumb">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Suzuki_ALTO_X_2-tone_backdoor_%28HA36S%29_front.JPG" alt="Suzuki Alto" loading="lazy" />
+          <img src="Fleets/Suzuki%20Alto%20Black.webp" alt="Suzuki Alto" loading="lazy" />
           <div class="fleet-badge">Economy</div>
         </div>
         <div class="fleet-body">
-          <div class="fleet-name">Suzuki Alto / Cultus</div>
+          <div class="fleet-name">Suzuki Alto</div>
           <div class="fleet-type">Compact Hatchback</div>
           <div class="fleet-tags">
             <span class="fleet-tag">AC</span><span class="fleet-tag">4 Seats</span>
@@ -945,11 +949,27 @@
 
       <div class="fleet-card reveal">
         <div class="fleet-thumb">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Honda_City_%28sixth_generation%29_front.JPG" alt="Honda City" loading="lazy" />
+          <img src="Fleets/suzuki-wagonr.webp" alt="Suzuki Wagon R" loading="lazy" />
+          <div class="fleet-badge">Economy</div>
+        </div>
+        <div class="fleet-body">
+          <div class="fleet-name">Suzuki Wagon R</div>
+          <div class="fleet-type">Compact Hatchback</div>
+          <div class="fleet-tags">
+            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span>
+            <span class="fleet-tag">Automatic</span><span class="fleet-tag">City Drive</span>
+          </div>
+          <div class="fleet-rate">Daily rental &middot; <strong>Contact for Rate</strong></div>
+        </div>
+      </div>
+
+      <div class="fleet-card reveal">
+        <div class="fleet-thumb">
+          <img src="Fleets/Honda%20City.png" alt="Honda City" loading="lazy" />
           <div class="fleet-badge">Popular</div>
         </div>
         <div class="fleet-body">
-          <div class="fleet-name">Honda City / Civic</div>
+          <div class="fleet-name">Honda City</div>
           <div class="fleet-type">Compact Sedan</div>
           <div class="fleet-tags">
             <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span>
@@ -961,23 +981,7 @@
 
       <div class="fleet-card reveal">
         <div class="fleet-thumb">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Honda_Civic_%28seventh_generation%29_%28front%29%2C_Kuala_Lumpur.jpg" alt="Honda Civic" loading="lazy" />
-          <div class="fleet-badge">Premium</div>
-        </div>
-        <div class="fleet-body">
-          <div class="fleet-name">Honda Civic</div>
-          <div class="fleet-type">Premium Sedan</div>
-          <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span>
-            <span class="fleet-tag">Automatic</span><span class="fleet-tag">Executive</span>
-          </div>
-          <div class="fleet-rate">Daily &amp; monthly &middot; <strong>Premium Rate</strong></div>
-        </div>
-      </div>
-
-      <div class="fleet-card reveal">
-        <div class="fleet-thumb">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Toyota_Corolla_Axio_%28E160%29_front.JPG" alt="Toyota Corolla" loading="lazy" />
+          <img src="Fleets/Toyota%20Corolla.webp" alt="Toyota Corolla" loading="lazy" />
           <div class="fleet-badge">Reliable</div>
         </div>
         <div class="fleet-body">
@@ -993,11 +997,43 @@
 
       <div class="fleet-card reveal">
         <div class="fleet-thumb">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Suzuki_EVERY_PC_%28DA17V%29_front.JPG" alt="Suzuki Every" loading="lazy" />
+          <img src="Fleets/Civic.JPG" alt="Honda Civic" loading="lazy" />
+          <div class="fleet-badge">Premium</div>
+        </div>
+        <div class="fleet-body">
+          <div class="fleet-name">Honda Civic</div>
+          <div class="fleet-type">Premium Sedan</div>
+          <div class="fleet-tags">
+            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span>
+            <span class="fleet-tag">Automatic</span><span class="fleet-tag">Executive</span>
+          </div>
+          <div class="fleet-rate">Daily &amp; monthly &middot; <strong>Premium Rate</strong></div>
+        </div>
+      </div>
+
+      <div class="fleet-card reveal">
+        <div class="fleet-thumb">
+          <img src="Fleets/Toyota%20Land%20Cruiser.JPG" alt="Toyota Land Cruiser" loading="lazy" />
+          <div class="fleet-badge">Luxury</div>
+        </div>
+        <div class="fleet-body">
+          <div class="fleet-name">Toyota Land Cruiser</div>
+          <div class="fleet-type">Premium SUV</div>
+          <div class="fleet-tags">
+            <span class="fleet-tag">AC</span><span class="fleet-tag">7 Seats</span>
+            <span class="fleet-tag">TX &amp; V8</span><span class="fleet-tag">Wedding &amp; VIP</span>
+          </div>
+          <div class="fleet-rate">Daily rental &middot; <strong>Contact for Rate</strong></div>
+        </div>
+      </div>
+
+      <div class="fleet-card reveal">
+        <div class="fleet-thumb">
+          <img src="Fleets/Suzuki%20Every.jpeg" alt="Suzuki Every Wagon" loading="lazy" />
           <div class="fleet-badge">Mini Van</div>
         </div>
         <div class="fleet-body">
-          <div class="fleet-name">Suzuki Every</div>
+          <div class="fleet-name">Suzuki Every Wagon</div>
           <div class="fleet-type">Mini Van</div>
           <div class="fleet-tags">
             <span class="fleet-tag">AC</span><span class="fleet-tag">7 Seats</span>
@@ -1009,14 +1045,14 @@
 
       <div class="fleet-card reveal">
         <div class="fleet-thumb">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Toyota_Hiace_H200_509.JPG" alt="Toyota Hiace" loading="lazy" />
+          <img src="Fleets/Coaster.JPG" alt="Toyota Coaster" loading="lazy" />
           <div class="fleet-badge">Group / Tours</div>
         </div>
         <div class="fleet-body">
-          <div class="fleet-name">Toyota Hiace</div>
-          <div class="fleet-type">Passenger Van</div>
+          <div class="fleet-name">Toyota Coaster</div>
+          <div class="fleet-type">Coaster Bus</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">10–14 Seats</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">26–30 Seats</span>
             <span class="fleet-tag">Tours</span><span class="fleet-tag">Groups</span>
           </div>
           <div class="fleet-rate">Tours &amp; groups &middot; <strong>Custom Package</strong></div>
@@ -1244,12 +1280,12 @@
         <div class="team-card">
           <div class="team-av"><svg class="icon" width="22" height="22"><use href="#i-user"/></svg></div>
           <div class="team-info">
-            <div class="team-name">Nauman Ijaz</div>
-            <div class="team-role">Senior Executive &middot; نعمان اعجاز</div>
+            <div class="team-name">Malik Usman Nazeer</div>
+            <div class="team-role">Senior Executive &middot; ملک عثمان نذیر</div>
           </div>
           <div class="team-btns">
-            <a href="tel:+923150785647" class="tbtn tbtn-call">0315-0785647</a>
-            <a href="https://wa.me/923150785647" target="_blank" class="tbtn tbtn-wa">
+            <a href="tel:+923061663360" class="tbtn tbtn-call">0306-1663360</a>
+            <a href="https://wa.me/923061663360" target="_blank" class="tbtn tbtn-wa">
               <svg class="icon" width="14" height="14"><use href="#i-wa"/></svg>
             </a>
           </div>
@@ -1286,7 +1322,7 @@
         </div>
         <div class="ld-item">
           <div class="ld-lbl">Secondary</div>
-          <div class="ld-val"><a href="tel:+923150785647">0315-0785647</a></div>
+          <div class="ld-val"><a href="tel:+923061663360">0306-1663360</a></div>
         </div>
         <div class="ld-item">
           <div class="ld-lbl">Operations</div>
@@ -1306,7 +1342,7 @@
   <div class="footer-top">
     <div>
       <div class="fb-brand">
-        <div class="fb-icon"><svg class="icon" width="18" height="18"><use href="#i-car"/></svg></div>
+        <div class="fb-icon"><img src="assets/logo-icon-badge.png" alt="Ramzan Driving logo" width="34" height="34" /></div>
         <div class="fb-logo">Ramzan Rent a Car &amp; Driving School</div>
       </div>
       <div class="fb-desc">Premium car rental with professional drivers and certified driving school training. Serving Wazirabad and surrounding areas since 2010.</div>
@@ -1315,11 +1351,12 @@
     <div class="fc">
       <h4>Services</h4>
       <ul>
-        <li><a href="#services">Daily Rental</a></li>
-        <li><a href="#services">Monthly Package</a></li>
+        <li><a href="#services">Day/Weekly/Monthly Package</a></li>
+        <li><a href="#services">Special Occasion &amp; Events Packages</a></li>
         <li><a href="#services">Airport Transfer</a></li>
         <li><a href="#services">Tour Packages</a></li>
         <li><a href="#services">Corporate Service</a></li>
+        <li><a href="#services">With Driver &amp; Without Driver Facilities</a></li>
       </ul>
     </div>
     <div class="fc">
@@ -1344,7 +1381,7 @@
         </li>
         <li>
           <svg class="fc-icon icon" width="13" height="13"><use href="#i-phone"/></svg>
-          <a href="tel:+923150785647">0315-0785647</a>
+          <a href="tel:+923061663360">0306-1663360</a>
         </li>
         <li>
           <svg class="fc-icon icon" width="13" height="13"><use href="#i-phone"/></svg>
