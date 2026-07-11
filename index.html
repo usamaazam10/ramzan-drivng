@@ -119,11 +119,14 @@
 
     .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
     .nav-logo-box {
-      width: 36px; height: 36px;
+      width: 38px; height: 38px;
       display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+      flex-shrink: 0; padding: 2px; border-radius: 11px;
+      background: linear-gradient(135deg, rgba(245,166,35,0.28), rgba(245,166,35,0.06));
+      border: 1px solid rgba(245,166,35,0.4);
+      box-shadow: 0 0 14px rgba(245,166,35,0.18), 0 2px 8px rgba(0,0,0,0.35);
     }
-    .nav-logo-box img { width: 100%; height: 100%; display: block; }
+    .nav-logo-box img { width: 100%; height: 100%; display: block; border-radius: 9px; }
     .nav-name { white-space: nowrap; }
     .nav-name .n1 { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-lt); }
     .nav-name .n2 { display: block; font-size: 0.68rem; font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 0.3px; }
@@ -612,16 +615,93 @@
     .ld-item a { color: rgba(255,255,255,0.75); text-decoration: none; }
     .ld-item a:hover { color: var(--gold-lt); }
 
+    /* ─── QUOTE BUILDER ─── */
+    .quote-section { background: var(--white); }
+    .quote-card {
+      display: grid; grid-template-columns: 0.9fr 1.1fr;
+      border-radius: var(--r-panel); overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow-panel);
+    }
+    .quote-aside {
+      background: var(--navy); color: #fff; padding: 46px 42px;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .quote-aside::before {
+      content: ''; position: absolute; top: -30%; right: -20%;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,125,26,0.22) 0%, transparent 70%);
+    }
+    .quote-aside > * { position: relative; z-index: 1; }
+    .quote-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 10px; }
+    .quote-title { font-size: 1.7rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.3px; }
+    .quote-urdu { font-family: var(--urdu); font-size: 1rem; color: var(--gold-lt); direction: rtl; margin-top: 12px; line-height: 2.2; }
+    .quote-points { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 13px; }
+    .quote-points li { display: flex; align-items: flex-start; gap: 11px; font-size: 0.9rem; color: rgba(255,255,255,0.78); line-height: 1.5; }
+    .qp-check {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+      background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.3);
+      display: flex; align-items: center; justify-content: center; color: var(--gold-lt);
+    }
+    .quote-form { background: var(--white); padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+    .qf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .qf-field { display: flex; flex-direction: column; gap: 6px; }
+    .qf-field.full { width: 100%; }
+    .qf-field label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--subtle); }
+    .qf-field input, .qf-field select {
+      font-family: var(--en); font-size: 0.92rem; color: var(--ink);
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-btn);
+      background: var(--off-white); width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .qf-field input:focus, .qf-field select:focus {
+      outline: none; border-color: var(--gold-lt); background: var(--white);
+      box-shadow: 0 0 0 3px rgba(245,166,35,0.15);
+    }
+    .qf-submit {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      background: #25D366; color: #fff; border: none; cursor: pointer;
+      font-family: var(--en); font-size: 0.92rem; font-weight: 700;
+      padding: 15px; border-radius: var(--r-btn); margin-top: 4px;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3); transition: all 0.25s var(--ease);
+    }
+    .qf-submit:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.4); }
+    .qf-note { font-size: 0.78rem; color: var(--subtle); text-align: center; line-height: 1.6; margin-top: 2px; }
+    @media (max-width: 780px) {
+      .quote-card { grid-template-columns: 1fr; }
+      .quote-aside { padding: 32px 26px; }
+      .quote-form { padding: 28px 22px; }
+      .qf-row { grid-template-columns: 1fr; }
+    }
+
+    /* ─── MAP ─── */
+    .loc-directions {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 20px; padding: 11px 20px;
+      background: var(--gold-lt); color: var(--navy);
+      font-size: 0.82rem; font-weight: 700; border-radius: var(--r-btn);
+      text-decoration: none; transition: all 0.2s var(--ease);
+    }
+    .loc-directions:hover { background: #fff; color: var(--navy); transform: translateY(-2px); }
+    .map-embed {
+      margin-top: 20px; border-radius: var(--r-panel); overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow-panel); line-height: 0;
+    }
+    .map-embed iframe { width: 100%; height: 340px; border: 0; display: block; }
+
     /* ─── FOOTER ─── */
     footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.06); }
     .footer-top { padding: 64px 5%; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; max-width: 1400px; margin: 0 auto; }
     .fb-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .fb-icon {
-      width: 34px; height: 34px;
+      width: 36px; height: 36px;
       display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+      flex-shrink: 0; padding: 2px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(245,166,35,0.28), rgba(245,166,35,0.06));
+      border: 1px solid rgba(245,166,35,0.4);
+      box-shadow: 0 0 14px rgba(245,166,35,0.18), 0 2px 8px rgba(0,0,0,0.35);
     }
-    .fb-icon img { width: 100%; height: 100%; display: block; }
+    .fb-icon img { width: 100%; height: 100%; display: block; border-radius: 8px; }
     .fb-logo { font-size: 1rem; font-weight: 800; color: var(--gold-lt); }
     .fb-desc { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.85; max-width: 240px; }
     .fb-urdu { font-family: var(--urdu); font-size: 0.85rem; color: rgba(245,166,35,0.5); direction: rtl; margin-top: 12px; line-height: 2; }
@@ -871,7 +951,7 @@
   <a class="mcb-btn mcb-call" href="tel:+923066175415">
     <svg class="icon" width="15" height="15"><use href="#i-phone"/></svg> Call Now
   </a>
-  <a class="mcb-btn mcb-wa" href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20inquire%20about%20your%20rental%20and%20driving%20school%20services." target="_blank">
+  <a class="mcb-btn mcb-wa" href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20inquire%20about%20your%20rental%20and%20driving%20school%20services." target="_blank" rel="noopener">
     <svg class="icon" width="15" height="15"><use href="#i-wa"/></svg> WhatsApp
   </a>
 </div>
@@ -908,7 +988,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20inquire%20about%20your%20rental%20and%20driving%20school%20services." target="_blank" class="nav-btn wa">
+      <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20inquire%20about%20your%20rental%20and%20driving%20school%20services." target="_blank" rel="noopener" class="nav-btn wa">
         <svg class="icon" width="14" height="14"><use href="#i-wa"/></svg> WhatsApp
       </a>
       <a href="tel:+923066175415" class="nav-btn call">
@@ -951,7 +1031,7 @@
         <a href="tel:+923066175415" class="hbtn hbtn-primary">
           <svg class="icon" width="16" height="16"><use href="#i-phone"/></svg> Book a Car Now
         </a>
-        <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20a%20free%20quote%20for%20a%20car%20with%20a%20driver." target="_blank" class="hbtn hbtn-wa">
+        <a href="#quote" class="hbtn hbtn-wa">
           <svg class="icon" width="16" height="16"><use href="#i-wa"/></svg> Get a Free Quote
         </a>
         <a href="#fleet" class="hbtn hbtn-outline">View Our Fleet</a>
@@ -1030,6 +1110,75 @@
   <div class="stat-cell reveal"><div class="stat-num">5&#9733;</div><div class="stat-lbl">Customer Rated</div></div>
 </div>
 
+<!-- QUOTE BUILDER -->
+<section class="quote-section" id="quote">
+  <div class="container">
+    <div class="quote-card reveal">
+      <div class="quote-aside">
+        <div class="quote-eyebrow">Free &middot; No Obligation</div>
+        <div class="quote-title">Get a Quote in Under a Minute</div>
+        <div class="quote-urdu" lang="ur">چند تفصیلات بھریں — قیمت منٹوں میں</div>
+        <ul class="quote-points">
+          <li><span class="qp-check"><svg class="icon" width="11" height="11"><use href="#i-check"/></svg></span>We usually reply within minutes.</li>
+          <li><span class="qp-check"><svg class="icon" width="11" height="11"><use href="#i-check"/></svg></span>No app, no sign-up — it opens WhatsApp with your details already filled in.</li>
+          <li><span class="qp-check"><svg class="icon" width="11" height="11"><use href="#i-check"/></svg></span>A clear, all-inclusive price — no hidden charges.</li>
+        </ul>
+      </div>
+      <form class="quote-form" id="quoteForm">
+        <div class="qf-row">
+          <div class="qf-field">
+            <label for="qf-service">What do you need?</label>
+            <select id="qf-service">
+              <option>Car with driver &mdash; daily</option>
+              <option>Car with driver &mdash; monthly package</option>
+              <option>Airport transfer</option>
+              <option>Tour package</option>
+              <option>Corporate / business</option>
+              <option>Driving school</option>
+            </select>
+          </div>
+          <div class="qf-field" id="qf-vehicle-wrap">
+            <label for="qf-vehicle">Vehicle</label>
+            <select id="qf-vehicle">
+              <option>Help me choose</option>
+              <option>Suzuki Alto</option>
+              <option>Suzuki Wagon R</option>
+              <option>Honda City</option>
+              <option>Toyota Corolla</option>
+              <option>Honda Civic</option>
+              <option>Toyota Land Cruiser</option>
+              <option>Suzuki Every Wagon</option>
+              <option>Toyota Coaster</option>
+            </select>
+          </div>
+        </div>
+        <div class="qf-row">
+          <div class="qf-field">
+            <label for="qf-date">Pickup date</label>
+            <input type="date" id="qf-date" />
+          </div>
+          <div class="qf-field">
+            <label for="qf-duration">Duration</label>
+            <input type="text" id="qf-duration" placeholder="e.g. 3 days, 1 month" />
+          </div>
+        </div>
+        <div class="qf-field full" id="qf-route-wrap">
+          <label for="qf-route">Route / destination</label>
+          <input type="text" id="qf-route" placeholder="e.g. Wazirabad &rarr; Lahore Airport" />
+        </div>
+        <div class="qf-field full">
+          <label for="qf-name">Your name (optional)</label>
+          <input type="text" id="qf-name" placeholder="So we can greet you properly" />
+        </div>
+        <button type="submit" class="qf-submit">
+          <svg class="icon" width="18" height="18"><use href="#i-wa"/></svg> Get My Quote on WhatsApp
+        </button>
+        <p class="qf-note">Opens a WhatsApp chat with your details ready to send &mdash; you can edit before sending.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- SERVICES -->
 <section class="services-section" id="services">
   <div class="container">
@@ -1040,6 +1189,7 @@
       <div class="s-rule"></div>
     </div>
     <div class="svc-grid">
+
       <div class="svc-card reveal">
         <div class="svc-num">01</div>
         <div class="svc-icon-wrap"><svg class="icon" width="24" height="24"><use href="#i-car"/></svg></div>
@@ -1047,6 +1197,7 @@
         <span class="svc-urdu" lang="ur">یومیہ کرائے پر گاڑی</span>
         <p class="svc-body">A clean, inspected vehicle and a professional driver for the full day — arranged with a single call and delivered on schedule.</p>
       </div>
+
       <div class="svc-card reveal">
         <div class="svc-num">02</div>
         <div class="svc-icon-wrap"><svg class="icon" width="24" height="24"><use href="#i-calendar"/></svg></div>
@@ -1054,6 +1205,7 @@
         <span class="svc-urdu" lang="ur">ماہانہ پیکج</span>
         <p class="svc-body">Fixed monthly rates with a dedicated driver. Perfect for offices, businesses, and families who need reliable transport every single day.</p>
       </div>
+
       <div class="svc-card reveal">
         <div class="svc-num">03</div>
         <div class="svc-icon-wrap"><svg class="icon" width="24" height="24"><use href="#i-grad"/></svg></div>
@@ -1061,6 +1213,7 @@
         <span class="svc-urdu" lang="ur">ڈرائیونگ سکول</span>
         <p class="svc-body">Learn to drive with our certified instructors. We guide you from your very first lesson all the way to passing your license test with confidence.</p>
       </div>
+
       <div class="svc-card reveal">
         <div class="svc-num">04</div>
         <div class="svc-icon-wrap"><svg class="icon" width="24" height="24"><use href="#i-plane"/></svg></div>
@@ -1068,6 +1221,7 @@
         <span class="svc-urdu" lang="ur">ایئرپورٹ ٹرانسفر</span>
         <p class="svc-body">Scheduled pickups and drop-offs for Lahore Airport and beyond. We plan around your flight time — so the car is waiting before you are.</p>
       </div>
+
       <div class="svc-card reveal">
         <div class="svc-num">05</div>
         <div class="svc-icon-wrap"><svg class="icon" width="24" height="24"><use href="#i-pin"/></svg></div>
@@ -1075,6 +1229,7 @@
         <span class="svc-urdu" lang="ur">سیاحتی ٹور پیکج</span>
         <p class="svc-body">Explore northern Pakistan, Murree, Islamabad, and beyond. Experienced drivers who know every route for a smooth, safe journey.</p>
       </div>
+
       <div class="svc-card reveal">
         <div class="svc-num">06</div>
         <div class="svc-icon-wrap"><svg class="icon" width="24" height="24"><use href="#i-brief"/></svg></div>
@@ -1082,10 +1237,11 @@
         <span class="svc-urdu" lang="ur">کارپوریٹ سروس</span>
         <p class="svc-body">Long-term arrangements for organisations — fixed contracts, vetted drivers, and a single point of contact for your account.</p>
       </div>
+
     </div>
     <div class="section-cta reveal">
       <p class="section-cta-note">Not sure which option fits your trip? Tell us where you're going and we'll recommend the right car and rate.</p>
-      <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20a%20recommendation%20and%20a%20quote%20for%20my%20trip." target="_blank" class="hbtn hbtn-wa">
+      <a href="#quote" class="hbtn hbtn-wa">
         <svg class="icon" width="16" height="16"><use href="#i-wa"/></svg> Ask for a Free Quote
       </a>
     </div>
@@ -1103,6 +1259,7 @@
     </div>
     <div class="fleet-grid">
 
+
       <div class="fleet-card reveal">
         <div class="fleet-thumb">
           <img src="Fleets/Suzuki%20Alto%20Black.webp" alt="Suzuki Alto economy hatchback available for rent in Wazirabad" loading="lazy" />
@@ -1112,11 +1269,10 @@
           <h3 class="fleet-name">Suzuki Alto</h3>
           <div class="fleet-type">Compact Hatchback</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">4 Seats</span>
-            <span class="fleet-tag">Fuel Efficient</span><span class="fleet-tag">City Drive</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">4 Seats</span><span class="fleet-tag">Fuel Efficient</span><span class="fleet-tag">City Drive</span>
           </div>
           <div class="fleet-rate">Daily rental &middot; <strong>Contact for Rate</strong></div>
-          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Suzuki%20Alto%20for%20rent." target="_blank" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Suzuki%20Alto%20for%20rent." target="_blank" rel="noopener" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
         </div>
       </div>
 
@@ -1129,11 +1285,10 @@
           <h3 class="fleet-name">Suzuki Wagon R</h3>
           <div class="fleet-type">Compact Hatchback</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span>
-            <span class="fleet-tag">Automatic</span><span class="fleet-tag">City Drive</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span><span class="fleet-tag">Automatic</span><span class="fleet-tag">City Drive</span>
           </div>
           <div class="fleet-rate">Daily rental &middot; <strong>Contact for Rate</strong></div>
-          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Suzuki%20Wagon%20R%20for%20rent." target="_blank" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Suzuki%20Wagon%20R%20for%20rent." target="_blank" rel="noopener" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
         </div>
       </div>
 
@@ -1146,11 +1301,10 @@
           <h3 class="fleet-name">Honda City</h3>
           <div class="fleet-type">Compact Sedan</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span>
-            <span class="fleet-tag">Automatic</span><span class="fleet-tag">City &amp; Highway</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span><span class="fleet-tag">Automatic</span><span class="fleet-tag">City &amp; Highway</span>
           </div>
           <div class="fleet-rate">Daily &amp; monthly &middot; <strong>Best Rates</strong></div>
-          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Honda%20City%20for%20rent." target="_blank" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Honda%20City%20for%20rent." target="_blank" rel="noopener" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
         </div>
       </div>
 
@@ -1163,11 +1317,10 @@
           <h3 class="fleet-name">Toyota Corolla</h3>
           <div class="fleet-type">Standard Sedan</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span>
-            <span class="fleet-tag">Automatic</span><span class="fleet-tag">Long Route</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span><span class="fleet-tag">Automatic</span><span class="fleet-tag">Long Route</span>
           </div>
           <div class="fleet-rate">Daily &amp; monthly &middot; <strong>Contact for Rate</strong></div>
-          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Toyota%20Corolla%20for%20rent." target="_blank" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Toyota%20Corolla%20for%20rent." target="_blank" rel="noopener" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
         </div>
       </div>
 
@@ -1180,11 +1333,10 @@
           <h3 class="fleet-name">Honda Civic</h3>
           <div class="fleet-type">Premium Sedan</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span>
-            <span class="fleet-tag">Automatic</span><span class="fleet-tag">Executive</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">5 Seats</span><span class="fleet-tag">Automatic</span><span class="fleet-tag">Executive</span>
           </div>
           <div class="fleet-rate">Daily &amp; monthly &middot; <strong>Premium Rate</strong></div>
-          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Honda%20Civic%20for%20rent." target="_blank" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Honda%20Civic%20for%20rent." target="_blank" rel="noopener" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
         </div>
       </div>
 
@@ -1197,11 +1349,10 @@
           <h3 class="fleet-name">Toyota Land Cruiser</h3>
           <div class="fleet-type">Premium SUV</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">7 Seats</span>
-            <span class="fleet-tag">TX &amp; V8</span><span class="fleet-tag">Wedding &amp; VIP</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">7 Seats</span><span class="fleet-tag">TX &amp; V8</span><span class="fleet-tag">Wedding &amp; VIP</span>
           </div>
           <div class="fleet-rate">Daily rental &middot; <strong>Contact for Rate</strong></div>
-          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Toyota%20Land%20Cruiser%20for%20rent." target="_blank" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Toyota%20Land%20Cruiser%20for%20rent." target="_blank" rel="noopener" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
         </div>
       </div>
 
@@ -1214,11 +1365,10 @@
           <h3 class="fleet-name">Suzuki Every Wagon</h3>
           <div class="fleet-type">Mini Van</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">7 Seats</span>
-            <span class="fleet-tag">Family</span><span class="fleet-tag">Compact</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">7 Seats</span><span class="fleet-tag">Family</span><span class="fleet-tag">Compact</span>
           </div>
           <div class="fleet-rate">Daily &amp; monthly &middot; <strong>Contact for Rate</strong></div>
-          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Suzuki%20Every%20Wagon%20for%20rent." target="_blank" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20check%20the%20price%20and%20availability%20of%20the%20Suzuki%20Every%20Wagon%20for%20rent." target="_blank" rel="noopener" class="fleet-cta">Check price &amp; availability <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
         </div>
       </div>
 
@@ -1231,13 +1381,13 @@
           <h3 class="fleet-name">Toyota Coaster</h3>
           <div class="fleet-type">Coaster Bus</div>
           <div class="fleet-tags">
-            <span class="fleet-tag">AC</span><span class="fleet-tag">26–30 Seats</span>
-            <span class="fleet-tag">Tours</span><span class="fleet-tag">Groups</span>
+            <span class="fleet-tag">AC</span><span class="fleet-tag">26–30 Seats</span><span class="fleet-tag">Tours</span><span class="fleet-tag">Groups</span>
           </div>
           <div class="fleet-rate">Tours &amp; groups &middot; <strong>Custom Package</strong></div>
-          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20a%20quote%20for%20the%20Toyota%20Coaster%20for%20a%20group%20tour." target="_blank" class="fleet-cta">Get a group quote <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
+          <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20a%20quote%20for%20the%20Toyota%20Coaster%20for%20a%20group%20tour." target="_blank" rel="noopener" class="fleet-cta">Get a group quote <svg class="icon" width="13" height="13"><use href="#i-wa"/></svg></a>
         </div>
       </div>
+
 
     </div>
   </div>
@@ -1381,6 +1531,7 @@
       </div>
     </div>
     <div class="reviews-grid">
+
       <div class="review-card reveal">
         <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
         <p class="review-body-urdu" lang="ur">بہت اعلیٰ سروس ہے — ڈرائیور وقت پر آتا ہے، گاڑی صاف ستھری ہوتی ہے۔ میں نے پچھلے چھ ماہ سے ماہانہ پیکج لیا ہوا ہے اور بالکل مطمئن ہوں۔</p>
@@ -1390,6 +1541,7 @@
           <div><div class="review-name">Ali Hassan</div><div class="review-loc">Wazirabad</div></div>
         </div>
       </div>
+
       <div class="review-card reveal">
         <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
         <p class="review-body">I learned driving here from scratch. The instructor was very patient and professional. Passed my license test in the first attempt. Highly recommended!</p>
@@ -1398,6 +1550,7 @@
           <div><div class="review-name">Farhan Malik</div><div class="review-loc">Sialkot</div></div>
         </div>
       </div>
+
       <div class="review-card reveal">
         <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
         <p class="review-body-urdu" lang="ur">لاہور ایئرپورٹ کے لیے بکنگ کی — ڈرائیور بالکل وقت پر آیا اور سفر بہت آرام دہ رہا۔ قیمت بھی مناسب تھی۔ آئندہ بھی انہیں ہی بک کروں گا۔</p>
@@ -1407,10 +1560,11 @@
           <div><div class="review-name">Sajid Mehmood</div><div class="review-loc">Wazirabad</div></div>
         </div>
       </div>
+
     </div>
     <div class="section-cta reveal">
       <p class="section-cta-note">Join hundreds of satisfied customers across Wazirabad, Sialkot &amp; Gujranwala.</p>
-      <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20book%20a%20car%20with%20a%20driver." target="_blank" class="hbtn hbtn-wa">
+      <a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20book%20a%20car%20with%20a%20driver." target="_blank" rel="noopener" class="hbtn hbtn-wa">
         <svg class="icon" width="16" height="16"><use href="#i-wa"/></svg> Book Your Ride on WhatsApp
       </a>
     </div>
@@ -1473,30 +1627,37 @@
       <div class="s-rule"></div>
     </div>
     <div class="faq-list">
+
       <details class="faq-item reveal">
         <summary>Do your cars come with a driver? <span class="faq-plus">+</span></summary>
         <div class="faq-a">Yes. Every rental includes a professional, licensed driver as standard. Self-drive can be arranged on request for selected vehicles — just ask when you enquire.</div>
       </details>
+
       <details class="faq-item reveal">
         <summary>How do I get a price? <span class="faq-plus">+</span></summary>
         <div class="faq-a">Call or message us with your dates and route, and we'll send a clear, all-inclusive quote. No hidden charges, and no obligation to book.</div>
       </details>
+
       <details class="faq-item reveal">
         <summary>Which areas do you cover? <span class="faq-plus">+</span></summary>
         <div class="faq-a">We're based on Sialkot Road, Wazirabad, and regularly serve Sialkot, Gujranwala, Lahore, and the northern tour routes. If your destination isn't listed, ask — we likely cover it.</div>
       </details>
+
       <details class="faq-item reveal">
         <summary>Do you offer monthly packages for businesses? <span class="faq-plus">+</span></summary>
         <div class="faq-a">Yes. We arrange fixed monthly contracts with a dedicated driver for offices, families, and organisations — billed at a single agreed rate with no surprises.</div>
       </details>
+
       <details class="faq-item reveal">
         <summary>How does the driving school work? <span class="faq-plus">+</span></summary>
         <div class="faq-a">Certified instructors take you from your very first lesson to your licence test, in manual or automatic, on a schedule that fits around you.</div>
       </details>
+
       <details class="faq-item reveal">
         <summary>How far in advance should I book? <span class="faq-plus">+</span></summary>
         <div class="faq-a">A day's notice is ideal for daily rentals. For weddings, tours, and the Coaster, please book early to secure the vehicle — though we'll always try to accommodate short notice.</div>
       </details>
+
     </div>
   </div>
 </section>
@@ -1522,7 +1683,7 @@
           </div>
           <div class="ci-row">
             <div class="ci-icon"><svg class="icon" width="20" height="20"><use href="#i-chat"/></svg></div>
-            <div><div class="ci-lbl">WhatsApp</div><div class="ci-val"><a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20inquire%20about%20your%20rental%20and%20driving%20school%20services." target="_blank" style="color:var(--gold);text-decoration:none;font-weight:600">Chat with us on WhatsApp &rarr;</a> <span style="color:var(--subtle);font-weight:500">&middot; we usually reply within minutes</span></div></div>
+            <div><div class="ci-lbl">WhatsApp</div><div class="ci-val"><a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20inquire%20about%20your%20rental%20and%20driving%20school%20services." target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:600">Chat with us on WhatsApp &rarr;</a> <span style="color:var(--subtle);font-weight:500">&middot; we usually reply within minutes</span></div></div>
           </div>
         </div>
       </div>
@@ -1578,6 +1739,9 @@
         <div class="loc-name">Ramzan Rent a Car &amp; Driving School</div>
         <div class="loc-urdu" lang="ur">سیالکوٹ روڈ، وزیرآباد</div>
         <div class="loc-addr">Sialkot Road, Wazirabad, Punjab, Pakistan<br />Serving Wazirabad &middot; Sialkot &middot; Gujranwala &amp; surrounding areas</div>
+        <a class="loc-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=32.4436%2C74.1201" target="_blank" rel="noopener">
+          <svg class="icon" width="16" height="16"><use href="#i-pin"/></svg> Get Directions
+        </a>
       </div>
       <div class="loc-details">
         <div class="ld-item">
@@ -1594,9 +1758,17 @@
         </div>
         <div class="ld-item">
           <div class="ld-lbl">WhatsApp</div>
-          <div class="ld-val"><a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20inquire%20about%20your%20rental%20and%20driving%20school%20services." target="_blank">Chat Now &rarr;</a></div>
+          <div class="ld-val"><a href="https://wa.me/923066175415?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20inquire%20about%20your%20rental%20and%20driving%20school%20services." target="_blank" rel="noopener">Chat Now &rarr;</a></div>
         </div>
       </div>
+    </div>
+
+    <div class="map-embed reveal">
+      <iframe
+        title="Ramzan Rent a Car &amp; Driving School location on Sialkot Road, Wazirabad"
+        src="https://www.google.com/maps?q=32.4436,74.1201&amp;z=15&amp;output=embed"
+        width="100%" height="340" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        style="border:0;"></iframe>
     </div>
   </div>
 </section>
@@ -1655,7 +1827,7 @@
         </li>
         <li>
           <svg class="fc-icon icon" width="13" height="13"><use href="#i-wa"/></svg>
-          <a href="https://wa.me/923066175415" target="_blank">WhatsApp</a>
+          <a href="https://wa.me/923066175415" target="_blank" rel="noopener">WhatsApp</a>
         </li>
       </ul>
     </div>
@@ -1680,6 +1852,40 @@
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Quote builder → composes a prefilled WhatsApp message, no backend needed
+  (function () {
+    const form = document.getElementById('quoteForm');
+    if (!form) return;
+    const serviceEl = document.getElementById('qf-service');
+    const vehicleWrap = document.getElementById('qf-vehicle-wrap');
+    const routeWrap = document.getElementById('qf-route-wrap');
+    const dateEl = document.getElementById('qf-date');
+    if (dateEl) dateEl.min = new Date().toISOString().split('T')[0];
+    const isSchool = () => serviceEl.value.indexOf('Driving school') === 0;
+    function syncFields() {
+      const hide = isSchool();
+      vehicleWrap.style.display = hide ? 'none' : '';
+      routeWrap.style.display = hide ? 'none' : '';
+    }
+    serviceEl.addEventListener('change', syncFields);
+    syncFields();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      const vehicle = val('qf-vehicle'), date = val('qf-date'),
+            duration = val('qf-duration'), route = val('qf-route'), name = val('qf-name');
+      const lines = ['Assalam o Alaikum, I would like a quote.'];
+      if (name) lines.push('Name: ' + name);
+      lines.push('Service: ' + serviceEl.value);
+      if (!isSchool() && vehicle && vehicle !== 'Help me choose') lines.push('Vehicle: ' + vehicle);
+      if (date) lines.push('Pickup date: ' + date);
+      if (duration) lines.push('Duration: ' + duration);
+      if (!isSchool() && route) lines.push('Route / destination: ' + route);
+      const url = 'https://wa.me/923066175415?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener');
+    });
+  })();
 </script>
 
 <!-- Structured data: LocalBusiness + FAQ (update the domain URLs before going live) -->
